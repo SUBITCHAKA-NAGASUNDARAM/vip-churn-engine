@@ -1,0 +1,2061 @@
+{
+  "name": "ChurnPulseEngine",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1vHJ_OtQgp2dWCNo_SmV20xvJJIbRTWcQO4oo9eXnc7g",
+          "mode": "list",
+          "cachedResultName": "Raw_Store_Orders_Staging",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -592,
+        192
+      ],
+      "id": "f4b08eef-7c86-4771-b76c-91a19117f23f",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "12QikBJlS7PUzQu3e4qweusmFqWnmjMNkS8rO8zePsBk",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12QikBJlS7PUzQu3e4qweusmFqWnmjMNkS8rO8zePsBk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_orders",
+              "displayName": "total_orders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_spend",
+              "displayName": "total_spend",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recency_days",
+              "displayName": "recency_days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_purchase_date",
+              "displayName": "last_purchase_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "favorite_category",
+              "displayName": "favorite_category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email_open_rate",
+              "displayName": "email_open_rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "R_score",
+              "displayName": "R_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "F_score",
+              "displayName": "F_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "M_score",
+              "displayName": "M_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RFM_Score",
+              "displayName": "RFM_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_vip",
+              "displayName": "is_vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_risk_score",
+              "displayName": "churn_risk_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_status",
+              "displayName": "customer_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_segment",
+              "displayName": "churn_segment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "churn_risk_level",
+              "displayName": "churn_risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "next_best_action",
+              "displayName": "next_best_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -144,
+        192
+      ],
+      "id": "a4a38f0f-eef6-4b8f-8ef7-929e394b888c",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "14fbf1f8-e5e4-4661-ac24-9b4965d8cd4a",
+              "leftValue": "={{ $json.churn_risk_level }}",
+              "rightValue": "Low",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        192
+      ],
+      "id": "61eb6c3f-14a3-4571-9a88-3af4804eede2",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an elite e-commerce retention specialist. Write a high-converting, hyper-personalized win-back email hook under 90 words. Emphasize the specific threshold offer provided to expand basket size.\n\nReturn valid JSON ONLY matching this exact key structure:\n{\"winback_email_text\": \"...\"}\n\nCustomer Details:\n- Customer Name: {{ $('Check Margin & Stock').item.json.first_name || $json.first_name || 'Valued Customer' }}\n- Favorite Category: {{ $('Check Margin & Stock').item.json.favorite_category || $json.favorite_category || 'Best Sellers' }}\n- Average Order Value: ${{ $('Check Margin & Stock').item.json.aov || $json.aov || 50 }}\n- Target Threshold: Spend ${{ $('Check Margin & Stock').item.json.min_spend_threshold || $json.min_spend_threshold || 65 }} to unlock offer\n- Offer Strategy: {{ $('Check Margin & Stock').item.json.pricing_strategy || $json.pricing_strategy || 'Special limited time offer' }}\n- Promo Code: {{ $('Check Margin & Stock').item.json.offer_code || $json.offer_code || 'SAVE15' }}",
+        "batching": {
+          "batchSize": 2,
+          "delayBetweenBatches": 5000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1200,
+        -64
+      ],
+      "id": "0c10270a-4921-4c2f-b06e-fd2a88fcb9ad",
+      "name": "Basic LLM Chain",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "=qwen/qwen3.8-27b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        160
+      ],
+      "id": "1066cdb9-e8f9-4037-9320-0414958ba50f",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "sAKKsSFUTb7oFvfD",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        304,
+        192
+      ],
+      "id": "0d634297-81d6-4795-b36a-d661eef70f2f",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8c598d78-9f06-41bb-a37f-a3138e60361f",
+              "leftValue": "={ $json.error ? true : false }}",
+              "rightValue": "false",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1488,
+        128
+      ],
+      "id": "4f521cd0-54e3-42ba-94c0-232d7e31d557",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gemini-3.5-flash-lite\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are an elite e-commerce retention specialist. Write a high-converting win-back email hook under 90 words. Emphasize the specific threshold offer provided to expand basket size. Return valid JSON ONLY: {\\\"winback_email_text\\\": \\\"...\\\"}\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Customer Name: {{ $('Check Margin & Stock').item.json.first_name || $json.first_name }}\\nFavorite Category: {{ $('Check Margin & Stock').item.json.favorite_category || $json.favorite_category }}\\nAverage Order Value: ${{ $('Check Margin & Stock').item.json.aov || $json.aov }}\\nTarget Threshold: Spend ${{ $('Check Margin & Stock').item.json.min_spend_threshold || $json.min_spend_threshold }} to unlock offer\\nOffer Strategy: {{ $('Check Margin & Stock').item.json.pricing_strategy || $json.pricing_strategy }}\\nPromo Code: {{ $('Check Margin & Stock').item.json.offer_code || $json.offer_code }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1680,
+        208
+      ],
+      "id": "8f203849-ad7e-452b-97c2-f25f94f4c2c8",
+      "name": "Tier 2: Gemini Fallback",
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "bqMGY41JwzjUsYsD",
+          "name": "Header Auth account 4"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98d0b73b-0f0b-42f9-8afb-aaa84196fd20",
+              "name": "winback_email_text",
+              "value": "=Hi {{ $('Check Margin & Stock1').all()[$itemIndex].json.first_name || 'Valued Customer' }}, we miss you! Add your favorite {{ $('Check Margin & Stock1').all()[$itemIndex].json.favorite_category || 'essentials' }} to reach your threshold of ${{ $('Check Margin & Stock1').all()[$itemIndex].json.min_spend_threshold || '65' }} and use code {{ $('Check Margin & Stock1').all()[$itemIndex].json.offer_code || 'SAVE15' }} at checkout to save 15% today.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2128,
+        208
+      ],
+      "id": "c42c9ef9-b709-4b0f-9b1c-2b61cb290f05",
+      "name": "Tier 3: Static Safety Net"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2352,
+        144
+      ],
+      "id": "323899ca-44dd-41c4-8c16-3d969072a5a7",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1xW6AJiqI-T8wTQ5aB3iG5LrB54dV5b_tfknqdr3YCGQ",
+          "mode": "list",
+          "cachedResultName": "ChurnPulse_Governance_Control",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Catalog_Rules",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        192
+      ],
+      "id": "6484fbad-efc5-4b70-bac6-6770542d7960",
+      "name": "Catalog_Rules",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1xW6AJiqI-T8wTQ5aB3iG5LrB54dV5b_tfknqdr3YCGQ",
+          "mode": "list",
+          "cachedResultName": "ChurnPulse_Governance_Control",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1933946985,
+          "mode": "list",
+          "cachedResultName": "HITL_Approval_Queue",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_email",
+              "displayName": "customer_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rfm_segment",
+              "displayName": "rfm_segment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recommended_sku",
+              "displayName": "recommended_sku",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_title",
+              "displayName": "product_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "retail_price",
+              "displayName": "retail_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "net_margin_pct",
+              "displayName": "net_margin_pct",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "assigned_discount",
+              "displayName": "assigned_discount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_copy",
+              "displayName": "ai_copy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1264,
+        336
+      ],
+      "id": "660184d3-ce21-4b64-80a1-df5b5851e53b",
+      "name": "Append to HITL Queue",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -816,
+        672
+      ],
+      "id": "f40c0e6b-bd40-4f71-821d-b7e856ac1589",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an elite e-commerce retention specialist. Write a high-converting, hyper-personalized win-back email hook under 90 words. Emphasize the specific threshold offer provided to expand basket size.\n\nReturn valid JSON ONLY matching this exact key structure:\n{\"winback_email_text\": \"...\"}\n\nCustomer Details:\n- Customer Name: {{ $('Check Margin & Stock').item.json.first_name || $json.first_name || 'Valued Customer' }}\n- Favorite Category: {{ $('Check Margin & Stock').item.json.favorite_category || $json.favorite_category || 'Best Sellers' }}\n- Average Order Value: ${{ $('Check Margin & Stock').item.json.aov || $json.aov || 50 }}\n- Target Threshold: Spend ${{ $('Check Margin & Stock').item.json.min_spend_threshold || $json.min_spend_threshold || 65 }} to unlock offer\n- Offer Strategy: {{ $('Check Margin & Stock').item.json.pricing_strategy || $json.pricing_strategy || 'Special limited time offer' }}\n- Promo Code: {{ $('Check Margin & Stock').item.json.offer_code || $json.offer_code || 'SAVE15' }}",
+        "batching": {
+          "batchSize": 2,
+          "delayBetweenBatches": 5000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -368,
+        672
+      ],
+      "id": "d2951a22-c102-42ab-92a7-f9aec5591651",
+      "name": "Basic LLM Chain1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "=qwen/qwen3.8-27b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        896
+      ],
+      "id": "1938100e-e349-41d1-8829-0ee45e405dca",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "sAKKsSFUTb7oFvfD",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8c598d78-9f06-41bb-a37f-a3138e60361f",
+              "leftValue": "={ $json.error ? true : false }}",
+              "rightValue": "false",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        672
+      ],
+      "id": "83669fd8-4a83-41de-9208-e5f7916c2293",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98d0b73b-0f0b-42f9-8afb-aaa84196fd20",
+              "name": "winback_email_text",
+              "value": "=Hi {{ $('Fetch Approved VIPs').item.json.first_name || 'Valued Customer' }}, we miss you! Come back for {{ $('Fetch Approved VIPs').item.json.product_title || 'your favorites' }} and use your VIP code {{ $('Fetch Approved VIPs').item.json.promo_code || 'PULSE20' }} at checkout to save {{ $('Fetch Approved VIPs').item.json.assigned_discount || '20%' }} today.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        736
+      ],
+      "id": "5f298b4d-7055-4feb-b8e3-0267a6b7b9ae",
+      "name": "Tier 3: Static Safety Net1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        432,
+        672
+      ],
+      "id": "ba1d9408-606b-46e2-b65e-fdacf7056a27",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "content": "# Track 2: Human-in-the-Loop VIP Approval Release\n\n",
+        "height": 80,
+        "width": 912
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        496
+      ],
+      "id": "a40b6b21-d268-402f-b626-53e76b648567",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "\n# Track 1: Ingestion, Margin/Stock Guardrails & Auto-Dispatch\n* Validates RFM, profit margin floors & safety stock\n* Routes high-risk VIP offers to Human Approval Queue\n",
+        "height": 144,
+        "width": 1152
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        -48
+      ],
+      "id": "36f5902a-b0b8-47f0-bd27-24a150e29fc0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calculate RFM Score and Assign Churn Segment\nreturn $input.all().map(item => {\n  const json = item.json;\n  \n  const orders = Number(json.total_orders || 0);\n  const spend = Number(json.total_spend || 0);\n  const recency = Number(json.recency_days || json.recency || 0); // days since last order\n\n  let segment = 'Active';\n  let churnRisk = 'Low';\n  let recommendedAction = 'Nurture / Upsell';\n\n  // Churn Risk Logic\n  if (recency > 90) {\n    segment = 'Churned';\n    churnRisk = 'High';\n    recommendedAction = 'Aggressive Win-Back Discount + Dynamic Product Recommendations';\n  } else if (recency > 45) {\n    segment = 'At-Risk';\n    churnRisk = 'Medium';\n    recommendedAction = 'Re-engagement Reminder + Complementary Product Recommendation';\n  } else if (orders >= 5 && spend > 500) {\n    segment = 'VIP Loyal';\n    churnRisk = 'Low';\n    recommendedAction = 'VIP Loyalty Perks & Early Access';\n  }\n\n  return {\n    json: {\n      ...json,\n      churn_segment: segment,\n      churn_risk_level: churnRisk,\n      next_best_action: recommendedAction,\n      processed_at: new Date().toISOString()\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        192
+      ],
+      "id": "b64afafe-1c4d-4907-bd74-f8ca54466dbe",
+      "name": "Check Margin & Stock"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "da6a4d18-f5d3-4f6d-a834-2838d4af4ee0",
+              "leftValue": "={{ $json.approval_status }}",
+              "rightValue": "Approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        192
+      ],
+      "id": "3012da07-8baa-4012-b976-aceaa296b473",
+      "name": "Auto-Approve Gate"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://a.klaviyo.com/api/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "revision",
+              "value": "2024-02-15"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"data\": {\n    \"type\": \"event\",\n    \"attributes\": {\n      \"time\": \"{{ $now.toISO() }}\",\n      \"unique_id\": \"{{ $now.toMillis() }}-{{ $itemIndex }}\",\n      \"properties\": {\n        \"final_winback_email\": {{ JSON.stringify($json.winback_email_text || \"We miss you! Enjoy 15% off your next order.\") }}\n      },\n      \"metric\": {\n        \"data\": {\n          \"type\": \"metric\",\n          \"attributes\": {\n            \"name\": \"ChurnPulse Winback Triggered\"\n          }\n        }\n      },\n      \"profile\": {\n        \"data\": {\n          \"type\": \"profile\",\n          \"attributes\": {\n            \"email\": \"customer@email.com\"\n          }\n        }\n      }\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3024,
+        144
+      ],
+      "id": "103b798b-a098-45a6-affb-5c5d041ec138",
+      "name": "Klaviyo Auto-Send",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Ou4WhxIHoiJAIBFb",
+          "name": "Header Auth account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1xW6AJiqI-T8wTQ5aB3iG5LrB54dV5b_tfknqdr3YCGQ",
+          "mode": "list",
+          "cachedResultName": "ChurnPulse_Governance_Control",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xW6AJiqI-T8wTQ5aB3iG5LrB54dV5b_tfknqdr3YCGQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1933946985,
+          "mode": "list",
+          "cachedResultName": "HITL_Approval_Queue",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xW6AJiqI-T8wTQ5aB3iG5LrB54dV5b_tfknqdr3YCGQ/edit#gid=1933946985"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "approval_status",
+              "lookupValue": "Approved"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -592,
+        672
+      ],
+      "id": "d3d4a628-f4fb-4ca9-9674-db164c1ac6d6",
+      "name": "Fetch Approved VIPs",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1xW6AJiqI-T8wTQ5aB3iG5LrB54dV5b_tfknqdr3YCGQ",
+          "mode": "list",
+          "cachedResultName": "ChurnPulse_Governance_Control",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1933946985,
+          "mode": "list",
+          "cachedResultName": "HITL_Approval_Queue",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_email": "={{ $('Fetch Approved VIPs').item.json.customer_email }}",
+            "approval_status": "Sent",
+            "timestamp": "={{ $('Fetch Approved VIPs').item.json.timestamp }}"
+          },
+          "matchingColumns": [
+            "timestamp"
+          ],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_email",
+              "displayName": "customer_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rfm_segment",
+              "displayName": "rfm_segment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recommended_sku",
+              "displayName": "recommended_sku",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_title",
+              "displayName": "product_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "retail_price",
+              "displayName": "retail_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "net_margin_pct",
+              "displayName": "net_margin_pct",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "assigned_discount",
+              "displayName": "assigned_discount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_copy",
+              "displayName": "ai_copy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "promo_code",
+              "displayName": "promo_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_url",
+              "displayName": "product_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        672
+      ],
+      "id": "917a53d7-806f-4208-a457-f73ffb64ca94",
+      "name": "Lock Status: Sent",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pull customer data from the upstream Limit node and catalog from Catalog_Rules\nconst customers = $('Limit').all().map(item => item.json);\nconst catalog = $('Catalog_Rules').all().map(item => item.json);\n\n// Routine Cross-Sell Affinity Map matching shopify_customers.csv categories\nconst affinityMap = {\n  'Hydrating Cleansers': 'Skincare Serums',\n  'Skincare Serums': 'Anti-Aging Creams',\n  'Anti-Aging Creams': 'Eye Cream',\n  'Eye Cream': 'Sunscreen Lotion',\n  'Sunscreen Lotion': 'Hydrating Cleansers'\n};\n\nconst results = [];\n\nfor (const customer of customers) {\n  const targetCategory = affinityMap[customer.favorite_category] || 'Skincare Serums';\n\n  // 1. Hard Operational Guardrails (Safety stock >= 15, Promo Eligible, Net Margin >= 40%)\n  let eligibleProducts = catalog.filter(p => {\n    const price = parseFloat(String(p.retail_price).replace(/[^0-9.-]+/g, ''));\n    const cogs = parseFloat(String(p.landed_cogs).replace(/[^0-9.-]+/g, ''));\n    const stock = parseInt(p.stock_qty, 10);\n    const netMargin = (price - cogs) / price;\n\n    return stock >= 15 && p.promo_eligible === 'Yes' && netMargin >= 0.40;\n  });\n\n  // 2. Match Target Cross-Sell Category (Fallback to highest-stock eligible SKU)\n  let matchedProducts = eligibleProducts.filter(p => p.category === targetCategory);\n  if (matchedProducts.length === 0) matchedProducts = eligibleProducts;\n\n  matchedProducts.sort((a, b) => parseInt(b.stock_qty, 10) - parseInt(a.stock_qty, 10));\n  const selected = matchedProducts[0];\n\n  // 3. Margin-Gated Discount & Governance Routing\n  const price = parseFloat(String(selected.retail_price).replace(/[^0-9.-]+/g, ''));\n  const cogs = parseFloat(String(selected.landed_cogs).replace(/[^0-9.-]+/g, ''));\n  const rawMarginPct = ((price - cogs) / price) * 100;\n\n  const isVip = parseFloat(customer.total_spend || 0) >= 300 || customer.rfm_segment === 'VIP At-Risk';\n  const requestedDiscount = isVip ? 20 : 10;\n  const finalDiscount = Math.min(requestedDiscount, parseInt(selected.max_discount_cap, 10));\n  const promoCode = finalDiscount > 0 ? `PULSE${finalDiscount}` : 'REPLENISH';\n\n  results.push({\n    json: {\n      timestamp: new Date().toISOString(),\n      customer_email: customer.email,\n      first_name: customer.first_name,\n      rfm_segment: isVip ? 'VIP At-Risk' : 'Warm Churn Risk',\n      recommended_sku: selected.sku,\n      product_title: selected.title,\n      retail_price: `$${price.toFixed(2)}`,\n      net_margin_pct: `${rawMarginPct.toFixed(1)}%`,\n      assigned_discount: `${finalDiscount}%`,\n      promo_code: promoCode,\n      image_url: selected.image_url,\n      product_url: `${selected.product_url}?discount=${promoCode}`,\n      approval_status: finalDiscount >= 15 ? 'Pending' : 'Approved'\n    }\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        192
+      ],
+      "id": "2b985b97-a88c-4f0a-a100-d82e1381a171",
+      "name": "Check Margin & Stock1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -816,
+        192
+      ],
+      "id": "8f90dfed-a499-44ed-8330-11172892786b",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://a.klaviyo.com/api/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "revision",
+              "value": "2024-02-15"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"data\": {\n    \"type\": \"event\",\n    \"attributes\": {\n      \"properties\": {\n        \"first_name\": \"{{ $('Fetch Approved VIPs').item.json.first_name }}\",\n        \"product_title\": \"{{ $('Fetch Approved VIPs').item.json.product_title }}\",\n        \"promo_code\": \"{{ $('Fetch Approved VIPs').item.json.promo_code }}\",\n        \"discount\": \"{{ $('Fetch Approved VIPs').item.json.assigned_discount }}\",\n        \"winback_email_text\": \"{{ $('Normalize Klaviyo Event Payload1').item.json.final_winback_email }}\"\n      },\n      \"metric\": {\n        \"data\": {\n          \"type\": \"metric\",\n          \"attributes\": {\n            \"name\": \"ChurnPulse Winback Approved\"\n          }\n        }\n      },\n      \"profile\": {\n        \"data\": {\n          \"type\": \"profile\",\n          \"attributes\": {\n            \"email\": \"{{ $('Fetch Approved VIPs').item.json.customer_email }}\",\n            \"first_name\": \"{{ $('Fetch Approved VIPs').item.json.first_name }}\"\n          }\n        }\n      }\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1104,
+        672
+      ],
+      "id": "2c9e10bd-4581-416d-b751-0cb53a949d53",
+      "name": "Klayvio Auto Send",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Ou4WhxIHoiJAIBFb",
+          "name": "Header Auth account 6"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1904,
+        208
+      ],
+      "id": "23b9c317-d04a-491e-8388-880647bf4309",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Ensure we are working with the single item JSON in \"Run Once for Each Item\" mode\nconst item = $input.item.json;\n\n// 1. Safely extract the raw string from standard AI response paths\nlet rawText = item.choices?.[0]?.message?.content || item.text || item.winback_email_text || \"\";\n\n// 2. Universal strip: removes ```json, ```, \"\"\"json, and \"\"\" wrappers\nlet cleaned = rawText\n  .replace(/^[\"'`]{3}(json)?/gi, '')  // Strips leading triple quotes/backticks\n  .replace(/[\"'`]{3}$/g, '')          // Strips trailing triple quotes/backticks\n  .trim();\n\n// 3. Extract the clean email text safely\nlet finalText = cleaned;\n\ntry {\n  // Try native JSON parsing first now that wrappers are gone\n  const parsed = JSON.parse(cleaned);\n  finalText = parsed.winback_email_text || cleaned;\n} catch (e) {\n  /* \n    Fallback: If JSON parsing still fails due to nested unescaped quotes,\n    use a regex to pull the content out of the winback_email_text key.\n  */\n  const match = cleaned.match(/\"winback_email_text\"\\s*:\\s*\"([\\s\\S]*?)\"\\s*}/);\n  if (match && match[1]) {\n    finalText = match[1]\n      .replace(/\\\\n/g, '\\n')  // Convert literal \\n back to actual newlines\n      .replace(/\\\\\"/g, '\"');  // Fix any escaped quotes\n  }\n}\n\n// 4. Return ONLY the clean property (drops the messy AI choices object)\nreturn {\n  final_winback_email: finalText.trim()\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2576,
+        144
+      ],
+      "id": "274fa80a-d3fb-4cc7-83d9-177f33163774",
+      "name": "Normalize Klaviyo Event Payload"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "12QikBJlS7PUzQu3e4qweusmFqWnmjMNkS8rO8zePsBk",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12QikBJlS7PUzQu3e4qweusmFqWnmjMNkS8rO8zePsBk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12QikBJlS7PUzQu3e4qweusmFqWnmjMNkS8rO8zePsBk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ $('Append or update row in sheet').first().json.customer_id || $json.customer_id }}",
+            "winback_email_text": "={{ $json.final_winback_email }}",
+            "email": "={{ $('Append or update row in sheet').first().json.email || $json.email }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_orders",
+              "displayName": "total_orders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_spend",
+              "displayName": "total_spend",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recency_days",
+              "displayName": "recency_days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_purchase_date",
+              "displayName": "last_purchase_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "favorite_category",
+              "displayName": "favorite_category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email_open_rate",
+              "displayName": "email_open_rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "R_score",
+              "displayName": "R_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "F_score",
+              "displayName": "F_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "M_score",
+              "displayName": "M_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RFM_Score",
+              "displayName": "RFM_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_vip",
+              "displayName": "is_vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_risk_score",
+              "displayName": "churn_risk_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_status",
+              "displayName": "customer_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_segment",
+              "displayName": "churn_segment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_risk_level",
+              "displayName": "churn_risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "next_best_action",
+              "displayName": "next_best_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "winback_email_text",
+              "displayName": "winback_email_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2800,
+        144
+      ],
+      "id": "5e1e161b-f2c6-4700-9ef5-a919f3a073b5",
+      "name": "Update Governance Audit Log",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Ensure we are working with the single item JSON in \"Run Once for Each Item\" mode\nconst item = $input.item.json;\n\n// 1. Safely extract the raw string from standard AI response paths\nlet rawText = item.choices?.[0]?.message?.content || item.text || item.winback_email_text || \"\";\n\n// 2. Universal strip: removes ```json, ```, \"\"\"json, and \"\"\" wrappers\nlet cleaned = rawText\n  .replace(/^[\"'`]{3}(json)?/gi, '')  // Strips leading triple quotes/backticks\n  .replace(/[\"'`]{3}$/g, '')          // Strips trailing triple quotes/backticks\n  .trim();\n\n// 3. Extract the clean email text safely\nlet finalText = cleaned;\n\ntry {\n  // Try native JSON parsing first now that wrappers are gone\n  const parsed = JSON.parse(cleaned);\n  finalText = parsed.winback_email_text || cleaned;\n} catch (e) {\n  /* \n    Fallback: If JSON parsing still fails due to nested unescaped quotes,\n    use a regex to pull the content out of the winback_email_text key.\n  */\n  const match = cleaned.match(/\"winback_email_text\"\\s*:\\s*\"([\\s\\S]*?)\"\\s*}/);\n  if (match && match[1]) {\n    finalText = match[1]\n      .replace(/\\\\n/g, '\\n')  // Convert literal \\n back to actual newlines\n      .replace(/\\\\\"/g, '\"');  // Fix any escaped quotes\n  }\n}\n\n// 4. Return ONLY the clean property (drops the messy AI choices object)\nreturn {\n  final_winback_email: finalText.trim()\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        672
+      ],
+      "id": "e29d5146-3fcc-408f-8f06-308c65bce97f",
+      "name": "Normalize Klaviyo Event Payload1"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "12QikBJlS7PUzQu3e4qweusmFqWnmjMNkS8rO8zePsBk",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": "spreadsheet URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Master_Churn_Dashboard_Data",
+          "cachedResultUrl": " spreadsheet URL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "winback_email_text": "={{ $json.final_winback_email }}",
+            "email": "={{ $('Fetch Approved VIPs').item.json.customer_email }}",
+            "first_name": "={{ $('Fetch Approved VIPs').item.json.first_name }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_orders",
+              "displayName": "total_orders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_spend",
+              "displayName": "total_spend",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recency_days",
+              "displayName": "recency_days",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_purchase_date",
+              "displayName": "last_purchase_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "favorite_category",
+              "displayName": "favorite_category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email_open_rate",
+              "displayName": "email_open_rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "R_score",
+              "displayName": "R_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "F_score",
+              "displayName": "F_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "M_score",
+              "displayName": "M_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "RFM_Score",
+              "displayName": "RFM_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_vip",
+              "displayName": "is_vip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_risk_score",
+              "displayName": "churn_risk_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_status",
+              "displayName": "customer_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_segment",
+              "displayName": "churn_segment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "churn_risk_level",
+              "displayName": "churn_risk_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "next_best_action",
+              "displayName": "next_best_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "winback_email_text",
+              "displayName": "winback_email_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        672
+      ],
+      "id": "ebe94932-0ec6-4242-86f7-562fdeab98e7",
+      "name": "Update Governance Audit Log1",
+      "credentials": {
+        "googleApi": {
+          "id": "WgjGgYbSuA0LSnsq",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Check Margin & Stock",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Catalog_Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier 2: Gemini Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier 2: Gemini Fallback": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Tier 3: Static Safety Net": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Normalize Klaviyo Event Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catalog_Rules": {
+      "main": [
+        [
+          {
+            "node": "Check Margin & Stock1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Fetch Approved VIPs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier 3: Static Safety Net1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier 3: Static Safety Net1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Normalize Klaviyo Event Payload1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to HITL Queue": {
+      "main": [
+        []
+      ]
+    },
+    "Check Margin & Stock": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-Approve Gate": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append to HITL Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Approved VIPs": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Margin & Stock1": {
+      "main": [
+        [
+          {
+            "node": "Auto-Approve Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klayvio Auto Send": {
+      "main": [
+        [
+          {
+            "node": "Lock Status: Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Tier 3: Static Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Klaviyo Event Payload": {
+      "main": [
+        [
+          {
+            "node": "Update Governance Audit Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Governance Audit Log": {
+      "main": [
+        [
+          {
+            "node": "Klaviyo Auto-Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Klaviyo Event Payload1": {
+      "main": [
+        [
+          {
+            "node": "Update Governance Audit Log1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Governance Audit Log1": {
+      "main": [
+        [
+          {
+            "node": "Klayvio Auto Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "f0f44347-da1f-4e05-97fe-b26101945c4f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cabf56cabe8525c80b06ae0457c829f23ce896169e830acbe8b5b902f3c9a3de"
+  },
+  "id": "VAo0M12CYRV7powXLIa0O",
+  "tags": []
+}
