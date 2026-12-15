@@ -4,6 +4,9 @@ An automated e-commerce customer win-back workflow built with **n8n, Python, Goo
 
 Walkthrough (2:28): https://youtu.be/qIrqB5nbdOQ
 
+<img width="1322" height="727" alt="Screenshot 2026-12-15 113654" src="https://github.com/user-attachments/assets/f0025aa5-8752-453b-b545-b23bf7427924" />
+
+
 ---
 
 ## Architecture and Data Flow
